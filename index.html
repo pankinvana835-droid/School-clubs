@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на кружки — Школа №47</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Школа №47</div>
+            <nav class="nav">
+                <a href="#clubs">Кружки</a>
+                <a href="#records">Мои записи</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h1>Запись на школьные кружки и секции</h1>
+            <p>Выберите направление и оставьте заявку. Количество мест ограничено.</p>
+        </section>
+
+        <section id="clubs">
+            <div class="section-head">
+                <h2>Доступные кружки</h2>
+                <span class="hint" id="clubs-count"></span>
+            </div>
+            <div class="clubs-grid" id="clubs-list"></div>
+        </section>
+
+        <section id="records" class="records-section">
+            <div class="section-head">
+                <h2>Мои записи</h2>
+                <button class="link-btn" id="clear-records">Очистить всё</button>
+            </div>
+            <div id="records-list" class="records-list"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Школа №47 · Запись на кружки · <span id="current-year"></span></p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно записи -->
+    <div class="modal" id="modal" hidden>
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+            <h3>Запись на кружок</h3>
+            <p class="modal-club" id="modal-club-name"></p>
+
+            <form id="enroll-form">
+                <input type="hidden" id="club-id">
+
+                <label for="student-name">ФИО ученика</label>
+                <input type="text" id="student-name" placeholder="Иванов Иван, 7А" required>
+
+                <label for="parent-phone">Телефон родителя</label>
+                <input type="tel" id="parent-phone" placeholder="+7 (900) 000-00-00" required>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                    <button type="button" class="btn btn-ghost" id="modal-cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="notification" id="notification" hidden></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
